@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
 using Orion;
 using Orion.Block.Traits.Types;
-using Orion.Events;
+using Orion.Api.Events;
 using Orion.Gameplay;
 using Orion.Item;
 using Orion.Item.Traits.Types;
@@ -10,6 +10,7 @@ using Orion.Protocol.Enums;
 using Orion.Protocol.Packets;
 using Orion.Protocol.Types;
 using Orion.World;
+using ApiBlockPos = Orion.Api.Math.BlockPos;
 
 namespace OrionMining;
 
@@ -262,7 +263,10 @@ internal static class BlockBreakHandler
         Server? server = player.Dimension.World?.Server as Server;
         if (server is not null)
         {
-            PlayerBreakBlockSignal signal = new(player, blockPosition, face);
+            PlayerBreakBlockSignal signal = new(
+                player,
+                new ApiBlockPos(blockPosition.X, blockPosition.Y, blockPosition.Z),
+                face);
             server.Emit(signal);
             if (!signal.Emit())
             {
