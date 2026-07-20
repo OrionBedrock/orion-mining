@@ -62,7 +62,7 @@ internal static class BreakTime
             && inventoryService.TryGetAccess(player, out IPlayerInventoryAccess? access)
             && access is not null)
         {
-            heldItem = access.GetHeldItem();
+            heldItem = access.GetHeldItem() as ItemStack;
         }
 
         ToolCategory requiredCategory = GetBlockToolCategory(blockType);

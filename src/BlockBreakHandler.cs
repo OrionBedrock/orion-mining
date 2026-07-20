@@ -244,7 +244,7 @@ internal static class BlockBreakHandler
         if (IsAirBlock(block) && player.Gamemode == Gamemode.Creative)
         {
             IPlayerInventoryAccess? creativeInventory = ResolveInventory(player);
-            ItemStack? creativeHeldItem = creativeInventory?.GetHeldItem();
+            ItemStack? creativeHeldItem = creativeInventory?.GetHeldItem() as ItemStack;
             int effectRuntime = creativeHeldItem is not null ? ItemBlockRuntimeIds.Resolve(creativeHeldItem.Type) : 0;
             if (effectRuntime == 0)
             {
@@ -275,7 +275,7 @@ internal static class BlockBreakHandler
                 IPlayerInventoryAccess? cancelInventory = ResolveInventory(player);
                 if (cancelInventory is not null)
                 {
-                    ItemStack? rollbackItem = cancelInventory.GetHeldItem();
+                    ItemStack? rollbackItem = cancelInventory.GetHeldItem() as ItemStack;
                     if (rollbackItem is not null)
                     {
                         cancelInventory.Container.SetItem(cancelInventory.SelectedSlot, rollbackItem.Clone());
@@ -313,7 +313,7 @@ internal static class BlockBreakHandler
         });
 
         IPlayerInventoryAccess? inventory = ResolveInventory(player);
-        ItemStack? heldItem = inventory?.GetHeldItem();
+        ItemStack? heldItem = inventory?.GetHeldItem() as ItemStack;
         if (inventory is not null && heldItem is not null)
         {
             heldItem.OnBreakBlock(new ItemBreakBlockDetails(
